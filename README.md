@@ -2,9 +2,9 @@
 
 ## Descripción
 
-Este proyecto implementa un semáforo utilizando una máquina de estados en Arduino. El sistema controla tres LEDs que representan las luces verde, amarilla y roja de un semáforo.
+Este proyecto es un semáforo hecho con Arduino que funciona mediante una máquina de estados. Controla tres LEDs (verde, amarillo y rojo) que simulan el funcionamiento real de un semáforo.
 
-Además, incorpora un pulsador que permite registrar una solicitud mientras el semáforo se encuentra en funcionamiento. Si se detecta una solicitud durante el ciclo, el estado rojo extiende su duración antes de volver al estado verde.
+Además, incluye un pulsador que permite hacer una “solicitud” mientras el sistema está en funcionamiento. Si el botón se presiona durante el ciclo, el estado rojo se extiende un poco más antes de volver a verde.
 
 ## Componentes utilizados
 
@@ -35,15 +35,14 @@ El sistema utiliza una variable llamada `estado` para representar cada etapa del
 * Estado 1: Amarillo
 * Estado 2: Rojo
 
-La secuencia de funcionamiento es:
+El ciclo funciona así:
 
 Verde → Amarillo → Rojo → Verde
 
-Mientras un LED permanece encendido, el programa realiza lecturas periódicas del pulsador cada 50 ms.
+Mientras cada estado está activo, el sistema va leyendo el pulsador cada 50 ms.
 
-Si durante el funcionamiento se detecta una pulsación, se registra una solicitud mediante la variable `solicitud`.
-
-Cuando el sistema alcanza el estado rojo, verifica si existe una solicitud pendiente. En caso afirmativo, el tiempo del estado rojo se prolonga antes de continuar con el ciclo normal.
+Si se detecta una pulsación, se guarda una `solicitud`.
+Cuando el sistema llega al estado rojo, verifica si hay una solicitud pendiente y, si existe, extiende el tiempo antes de seguir con el ciclo normal.
 
 ## Conceptos aplicados
 
